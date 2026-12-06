@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rice-paper: #F2EEE4;
+  --color-forest-ink: #30332D;
+  --color-japanese-olive: #777C61;
+  --color-natural-sand: #B59A78;
+  --color-clay-terracotta: #A65D48;
+  --color-oat-beige: #DDD3C2;
+  --color-parchment: #E7DFD1;
+  --color-warm-limestone: #C8BBA6;
+  --color-smoked-taupe: #8C7964;
+
+  --font-display: "GT America", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Aeonik", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "GT Pressura Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --ease-sds: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    background-color: #F2EEE4;
+    color: #30332D;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #F2EEE4;
+    color: #30332D;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Accessible focus ring across all controls */
+  :focus-visible {
+    outline: 2px solid #A65D48;
+    outline-offset: 3px;
+  }
+}
+
+/* Architectural hairline grid accent (ultra-subtle 4% opacity) */
+.sds-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 187, 166, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 187, 166, 0.22) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Smooth warm-clay ambient elevation */
+.sds-clay-shadow {
+  box-shadow:
+    0 1px 2px rgba(48, 51, 45, 0.04),
+    0 16px 40px -16px rgba(48, 51, 45, 0.12);
+}
+
+.sds-browser-shadow {
+  box-shadow:
+    0 2px 6px rgba(48, 51, 45, 0.05),
+    0 28px 60px -20px rgba(48, 51, 45, 0.16);
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
