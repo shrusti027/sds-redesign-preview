@@ -72,6 +72,14 @@
     0 28px 60px -20px rgba(48, 51, 45, 0.16);
 }
 
+/* Selective recessed / engraved architectural typography */
+.sds-engraved {
+  color: rgba(48, 51, 45, 0.72);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75),
+    0 -1px 0 rgba(48, 51, 45, 0.14);
+}
+
 /* Seamless editorial marquee */
 @keyframes sds-marquee-scroll {
   0% {

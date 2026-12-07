@@ -27,3 +27,5 @@ dist-ssr
 dist-v2
 dist-v2.zip
 .DS_Store
+.vercel
+.env*
