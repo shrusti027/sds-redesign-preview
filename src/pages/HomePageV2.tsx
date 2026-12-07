@@ -1,201 +1,32 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
-import { ArrowUpRight, Plus, Minus } from '@phosphor-icons/react'
+import { ArrowUpRight } from '@phosphor-icons/react'
 import { HeroOpeningAnimation } from '../components/home/HeroOpeningAnimation'
-import { FirstLookSection } from '../components/home/FirstLookSection'
-import { ProcessSection } from '../components/home/ProcessSection'
-import { ServiceVisualStage } from '../components/services/ServiceVisualStage'
+import { CapabilityMarquee } from '../components/home/CapabilityMarquee'
+import { HomeServicesShowcase } from '../components/home/HomeServicesShowcase'
+import { FirstLookExperience } from '../components/home/FirstLookExperience'
+import { InteractiveProcessTimeline } from '../components/home/InteractiveProcessTimeline'
+import { StudioPointOfView } from '../components/home/StudioPointOfView'
+import { EditorialFaqSection } from '../components/home/EditorialFaqSection'
 import { WorkBrowserCard } from '../components/work/WorkBrowserCard'
-import {
-  MaskedLineReveal,
-  ScrollWordReveal,
-} from '../components/motion/MotionPrimitives'
-import { FAQ_ITEMS, SITE_CONFIG, WORKING_PRINCIPLES } from '../data/site'
-import { SERVICE_FAMILIES, TOTAL_SERVICE_COUNT } from '../data/services'
 import { EXTRACTED_WORK_ITEMS } from '../data/workExtracted'
 
 interface HomePageV2Props {
   onOpenDrawer: (mode: 'mockup' | 'project') => void
 }
 
-const STUDIO_LENS = [
-  {
-    id: 'storefront',
-    label: '01 · Storefront Craft',
-    title: 'Editorial visual clarity shaped around buyer confidence.',
-    body: 'Instead of decorating generic templates, we compose typography, product photography and responsive layout rhythms around how customers actually evaluate and buy your products.',
-  },
-  {
-    id: 'engineering',
-    label: '02 · Native Engineering',
-    title: 'Modular Online Store 2.0 sections merchants can truly manage.',
-    body: 'We write clean Liquid, CSS and JavaScript components with thoughtful schema controls—keeping storefront performance crisp and avoiding unnecessary app clutter.',
-  },
-  {
-    id: 'operations',
-    label: '03 · Connected Systems',
-    title: 'Reliable bridges between Shopify and your operational stack.',
-    body: 'From ERP inventory syncs and Shopify Flow automations to B2B catalogues and SEO-safe migrations, every integration is scoped transparently around your Shopify plan.',
-  },
-]
-
 export function HomePageV2({ onOpenDrawer }: HomePageV2Props) {
-  const [activeLens, setActiveLens] = useState(0)
-  const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0].id)
-  const [previewFamilyIdx, setPreviewFamilyIdx] = useState(0)
-  const [previewOfferingId, setPreviewOfferingId] = useState(
-    SERVICE_FAMILIES[0].offerings[0].id
-  )
-
   const featuredWork = EXTRACTED_WORK_ITEMS.slice(0, 3)
-  const previewFamily = SERVICE_FAMILIES[previewFamilyIdx]
-  const previewOffering =
-    previewFamily.offerings.find((o) => o.id === previewOfferingId) ??
-    previewFamily.offerings[0]
 
   return (
     <div>
-      {/* 02 — Independent Opening Animation Hero (Ideas -> Design -> Develop -> Reality) */}
+      {/* 01 — Opening Hero Animation */}
       <HeroOpeningAnimation onStartProject={() => onOpenDrawer('project')} />
 
-      {/* 03 — Capability Strip */}
-      <section
-        aria-label="Core capabilities"
-        className="border-y border-[#C8BBA6] bg-[#E7DFD1]/50"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
-            {SITE_CONFIG.capabilityStrip.map((label) => (
-              <span
-                key={label}
-                className="font-mono text-xs uppercase tracking-[0.14em] text-[#30332D]/85"
-              >
-                {label}
-              </span>
-            ))}
-          </div>
-          <span className="font-mono text-[11px] text-[#8C7964]">
-            Independent Shopify Studio
-          </span>
-        </div>
-      </section>
+      {/* 02 — Seamless Editorial Capability Marquee */}
+      <CapabilityMarquee />
 
-      {/* 04 — Interactive Visual Services Preview (Short & Visual) */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C7964]">
-                01 / Services · {TOTAL_SERVICE_COUNT} Capabilities
-              </span>
-              <MaskedLineReveal>
-                <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.025em] text-[#30332D]">
-                  End-to-end creative and commerce solutions.
-                </h2>
-              </MaskedLineReveal>
-            </div>
-            <div className="lg:col-span-5 flex flex-col sm:items-end gap-3">
-              <p className="text-sm sm:text-base text-[#30332D]/78 lg:text-right max-w-md">
-                Inspect all six service families visually—from Liquid theme builds and APIs to 3D product staging.
-              </p>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#30332D] hover:text-[#A65D48] underline underline-offset-4"
-              >
-                <span>Open interactive {TOTAL_SERVICE_COUNT}-service atlas</span>
-                <ArrowUpRight size={14} />
-              </Link>
-            </div>
-          </div>
-
-          {/* Animated Family Tabs (All 6 families accessible without scrolling) */}
-          <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#C8BBA6]">
-            {SERVICE_FAMILIES.map((fam, idx) => {
-              const selected = idx === previewFamilyIdx
-              return (
-                <button
-                  key={fam.id}
-                  type="button"
-                  onClick={() => {
-                    setPreviewFamilyIdx(idx)
-                    setPreviewOfferingId(fam.offerings[0].id)
-                  }}
-                  className={`relative px-3.5 py-2 rounded-full font-mono text-[11px] transition-colors ${
-                    selected
-                      ? 'text-[#F2EEE4]'
-                      : 'text-[#30332D]/80 bg-[#FAF7F0] border border-[#C8BBA6] hover:border-[#30332D]'
-                  }`}
-                >
-                  {selected && (
-                    <motion.span
-                      layoutId="sds-home-service-pill"
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 rounded-full bg-[#30332D]"
-                    />
-                  )}
-                  <span className="relative z-10">
-                    {fam.code}. {fam.title.split(',')[0].split('&')[0].trim()} ({fam.offerings.length})
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Compact Visual Split */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-              {previewFamily.offerings.map((offering, i) => {
-                const selected = offering.id === previewOffering.id
-                return (
-                  <button
-                    key={offering.id}
-                    type="button"
-                    onClick={() => setPreviewOfferingId(offering.id)}
-                    className={`w-full text-left px-4 py-2.5 rounded-xl border transition-colors flex items-center justify-between gap-2 ${
-                      selected
-                        ? 'bg-[#30332D] text-[#F2EEE4] border-[#30332D]'
-                        : 'bg-[#FAF7F0] text-[#30332D] border-[#C8BBA6] hover:bg-[#E7DFD1]/60'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className={`font-mono text-[10px] ${
-                          selected ? 'text-[#B59A78]' : 'text-[#8C7964]'
-                        }`}
-                      >
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <span className="font-display text-sm font-medium truncate">
-                        {offering.name}
-                      </span>
-                    </span>
-                    {offering.featured && (
-                      <span
-                        className={`px-2 py-0.5 rounded-full font-mono text-[9px] shrink-0 ${
-                          selected
-                            ? 'bg-[#A65D48] text-[#F2EEE4]'
-                            : 'bg-[#E7DFD1] text-[#777C61]'
-                        }`}
-                      >
-                        Core
-                      </span>
-                    )}
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="lg:col-span-7">
-              <ServiceVisualStage
-                family={previewFamily}
-                activeOffering={previewOffering}
-                onEnquire={() => onOpenDrawer('project')}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 03 & 04 — Editorial Services Introduction + Visual Capability Showcase */}
+      <HomeServicesShowcase />
 
       {/* 05 — Selected Work */}
       <section className="py-16 sm:py-24 border-t border-[#C8BBA6]/70">
@@ -229,144 +60,19 @@ export function HomePageV2({ onOpenDrawer }: HomePageV2Props) {
         </div>
       </section>
 
-      {/* 06 — SDS First Look */}
-      <FirstLookSection onRequestMockup={() => onOpenDrawer('mockup')} />
+      {/* 06 — SDS First Look (Interactive 24H Preview Experience) */}
+      <FirstLookExperience onRequestMockup={() => onOpenDrawer('mockup')} />
 
-      {/* 07 — Process */}
-      <ProcessSection />
+      {/* 07 — Interactive Process Timeline */}
+      <InteractiveProcessTimeline />
 
-      {/* 08 & 09 — Studio / Why SDS + Tagline Reveal */}
-      <section className="py-16 sm:py-24 border-t border-[#C8BBA6]/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
-          <div className="max-w-4xl space-y-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C7964]">
-              05 / Studio Point of View
-            </span>
-            <ScrollWordReveal
-              text="Good commerce combines brand clarity, thoughtful UX and reliable engineering without looking like a generic software template."
-              highlightWord="clarity"
-            />
-          </div>
+      {/* 08 — Studio Point of View (Concise Editorial Manifesto) */}
+      <StudioPointOfView />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-3">
-              {STUDIO_LENS.map((lens, idx) => (
-                <button
-                  key={lens.id}
-                  type="button"
-                  onClick={() => setActiveLens(idx)}
-                  className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 ${
-                    activeLens === idx
-                      ? 'bg-[#30332D] text-[#F2EEE4] border-[#30332D]'
-                      : 'bg-[#FAF7F0] text-[#30332D] border-[#C8BBA6] hover:bg-[#E7DFD1]/60'
-                  }`}
-                >
-                  <span
-                    className={`font-mono text-[11px] uppercase tracking-wider ${
-                      activeLens === idx ? 'text-[#B59A78]' : 'text-[#8C7964]'
-                    }`}
-                  >
-                    {lens.label}
-                  </span>
-                  <h3 className="font-display text-lg font-medium mt-1">
-                    {lens.title}
-                  </h3>
-                  {activeLens === idx && (
-                    <p className="mt-2 text-sm text-[#F2EEE4]/82 leading-relaxed">
-                      {lens.body}
-                    </p>
-                  )}
-                </button>
-              ))}
-            </div>
+      {/* 09 — Editorial Hover/Pin FAQ */}
+      <EditorialFaqSection />
 
-            <div className="lg:col-span-7 rounded-2xl border border-[#C8BBA6] bg-[#E7DFD1]/45 p-6 sm:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-[#C8BBA6] pb-4">
-                <h3 className="font-display text-xl font-medium text-[#30332D]">
-                  How we work — capability proof
-                </h3>
-                <Link
-                  to="/studio"
-                  className="font-mono text-xs text-[#A65D48] hover:underline underline-offset-4"
-                >
-                  About SDS →
-                </Link>
-              </div>
-              <div className="divide-y divide-[#C8BBA6]/70">
-                {WORKING_PRINCIPLES.map((p) => (
-                  <div
-                    key={p.index}
-                    className="py-4 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4"
-                  >
-                    <div className="sm:col-span-4 flex items-center gap-2.5">
-                      <span className="font-mono text-[11px] text-[#8C7964]">
-                        {p.index}
-                      </span>
-                      <span className="font-display font-medium text-[#30332D]">
-                        {p.title}
-                      </span>
-                    </div>
-                    <p className="sm:col-span-8 text-sm text-[#30332D]/80 leading-relaxed">
-                      {p.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10 — FAQs */}
-      <section className="py-16 sm:py-24 border-t border-[#C8BBA6]/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4 space-y-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C7964]">
-              06 / Frequently Asked
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#30332D]">
-              Practical answers before we begin.
-            </h2>
-            <p className="text-sm text-[#30332D]/78 leading-relaxed">
-              Clear expectations on the 24-hour First Look mockup, theme architecture, migrations and integrations.
-            </p>
-          </div>
-
-          <div className="lg:col-span-8 divide-y divide-[#C8BBA6] border-y border-[#C8BBA6]">
-            {FAQ_ITEMS.map((faq) => {
-              const isOpen = openFaqId === faq.id
-              return (
-                <div key={faq.id}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-panel-${faq.id}`}
-                    onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                    className="w-full py-5 flex items-center justify-between gap-4 text-left group"
-                  >
-                    <span className="font-display text-base sm:text-lg font-medium text-[#30332D] group-hover:text-[#A65D48] transition-colors">
-                      {faq.question}
-                    </span>
-                    <span className="w-8 h-8 rounded-full border border-[#C8BBA6] flex items-center justify-center shrink-0 text-[#30332D]">
-                      {isOpen ? <Minus size={14} /> : <Plus size={14} />}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div
-                      id={`faq-panel-${faq.id}`}
-                      className="pb-5 pr-10 text-sm sm:text-base text-[#30332D]/80 leading-relaxed"
-                    >
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 11 — Final CTA */}
+      {/* 10 — Final CTA */}
       <section className="pt-8 pb-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="rounded-[28px] bg-[#30332D] text-[#F2EEE4] px-6 sm:px-14 py-14 sm:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">

@@ -72,6 +72,26 @@
     0 28px 60px -20px rgba(48, 51, 45, 0.16);
 }
 
+/* Seamless editorial marquee */
+@keyframes sds-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sds-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sds-marquee-scroll 30s linear infinite;
+}
+
+.sds-marquee-wrap:hover .sds-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Reduced motion fallback */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
