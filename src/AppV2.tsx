@@ -6,6 +6,7 @@ import { WorkPageV2 } from './pages/WorkPageV2'
 import { WorkDetailPageV2 } from './pages/WorkDetailPageV2'
 import { ServicesPageV2 } from './pages/ServicesPageV2'
 import { StudioPage } from './pages/StudioPage'
+import { AboutUsPage } from './pages/AboutUsPage'
 import { InsightsPage } from './pages/InsightsPage'
 import { ContactPage } from './pages/ContactPage'
 import { NotFoundPage, PrivacyPage, TermsPage } from './pages/LegalPages'
@@ -41,6 +42,10 @@ export function AppV2() {
           <Route
             path="/studio"
             element={<StudioPage onOpenDrawer={openDrawer} />}
+          />
+          <Route
+            path="/about"
+            element={<AboutUsPage onOpenDrawer={openDrawer} />}
           />
           <Route
             path="/insights"

@@ -266,7 +266,18 @@ export function SiteShell({
   onCloseDrawer,
 }: SiteShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [hideHeaderOnAbout, setHideHeaderOnAbout] = useState(false)
   const { pathname } = useLocation()
+  const isAbout = pathname === '/about'
+
+  useEffect(() => {
+    const onAboutScroll = (e: Event) => {
+      const detail = (e as CustomEvent<{ active: boolean }>).detail
+      setHideHeaderOnAbout(Boolean(detail?.active))
+    }
+    window.addEventListener('sds:about-video-active', onAboutScroll)
+    return () => window.removeEventListener('sds:about-video-active', onAboutScroll)
+  }, [])
 
   // Scroll to top on route change
   useEffect(() => {
@@ -307,8 +318,22 @@ export function SiteShell({
       </a>
 
       {/* Compact Sticky Dynamic Island Pill Header */}
-      <header className="sticky top-0 z-40 px-4 sm:px-8 pt-4 pb-2 pointer-events-none">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 pointer-events-auto rounded-full bg-[#F2EEE4]/88 backdrop-blur-md border border-[#C8BBA6]/80 px-4 sm:px-5 py-2.5 sds-clay-shadow">
+      <header
+        className={cn(
+          'sticky top-0 z-40 px-4 sm:px-8 pt-4 pb-2 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          isAbout && hideHeaderOnAbout
+            ? '-translate-y-full opacity-0'
+            : 'translate-y-0 opacity-100'
+        )}
+      >
+        <div
+          className={cn(
+            'max-w-7xl mx-auto flex items-center justify-between gap-3 pointer-events-auto rounded-full px-4 sm:px-5 py-2.5 transition-colors duration-300',
+            isAbout
+              ? 'bg-[#F2EEE4]/28 backdrop-blur-xl border border-white/35 shadow-[0_8px_32px_rgba(48,51,45,0.12)]'
+              : 'bg-[#F2EEE4]/88 backdrop-blur-md border border-[#C8BBA6]/80 sds-clay-shadow'
+          )}
+        >
           <Link
             to="/"
             className="flex items-center gap-2.5 group"
@@ -444,7 +469,7 @@ export function SiteShell({
                 Navigation
               </h3>
               <ul className="space-y-2 text-sm">
-                {SITE_CONFIG.navLinks.map((item) => (
+                {SITE_CONFIG.footerLinks.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
